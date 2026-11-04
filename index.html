@@ -372,6 +372,11 @@
             pointer-events: none;
         }
         [data-theme='light'] .modal-logo { filter: blur(1px) brightness(0); }
+        .modal-label {
+            color: var(--accent);
+            margin-bottom: 10px;
+            letter-spacing: 0.04em;
+        }
         .modal-content { position: relative; z-index: 1; }
         body.modal-open { overflow: hidden; }
         @media (max-width: 640px) {
@@ -691,7 +696,9 @@
                         </div>
                     </div>
                     <template class="project-details">
+                        <p class="mono text-xs modal-label">// project_description</p>
                         <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">Occupational health platform in production in South Africa, serving clinics and their corporate clients. It runs companies, employees, medicals, certificates and billing &mdash; with an admin back office and a separate client portal.</p>
+                        <p class="mono text-xs modal-label" style="margin-top:28px;">// key_features</p>
                         <div class="space-y-2">
                             <p class="feature-item"><span class="feature-label">Auth:</span> Dual JWT realms (staff / client) over HttpOnly cookies</p>
                             <p class="feature-item"><span class="feature-label">Hardening:</span> Rate limiter, throttle interceptor, security headers</p>
@@ -720,7 +727,9 @@
                         </div>
                     </div>
                     <template class="project-details">
+                        <p class="mono text-xs modal-label">// project_description</p>
                         <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">Windows workstation deployed in South African occupational health clinics. It drives real medical hardware, captures test results and keeps working with no internet connection.</p>
+                        <p class="mono text-xs modal-label" style="margin-top:28px;">// key_features</p>
                         <div class="space-y-2">
                             <p class="feature-item"><span class="feature-label">Devices:</span> Oscilla audiometer, Visionary screener, AME spirometer, Wacom STU-430</p>
                             <p class="feature-item"><span class="feature-label">Protocols:</span> Hughson&ndash;Westlake threshold engine over raw HID</p>
@@ -749,7 +758,9 @@
                         </div>
                     </div>
                     <template class="project-details">
+                        <p class="mono text-xs modal-label">// project_description</p>
                         <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">The protocol joining SHERmed Desktop to the web platform across South African clinic sites: they keep working offline, and every change eventually lands exactly once.</p>
+                        <p class="mono text-xs modal-label" style="margin-top:28px;">// key_features</p>
                         <div class="space-y-2">
                             <p class="feature-item"><span class="feature-label">Delivery:</span> Device-key auth and a store-then-apply inbox</p>
                             <p class="feature-item"><span class="feature-label">Ordering:</span> Version checks mark late changes superseded, never lost</p>
@@ -777,7 +788,9 @@
                         </div>
                     </div>
                     <template class="project-details">
+                        <p class="mono text-xs modal-label">// project_description</p>
                         <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">A commercial multi-tenant point of sale sold to shops across Southern Africa &mdash; mainly Zimbabwe and South Africa. Laravel backend, web portal and vendor admin behind a Flutter till.</p>
+                        <p class="mono text-xs modal-label" style="margin-top:28px;">// key_features</p>
                         <div class="space-y-2">
                             <p class="feature-item"><span class="feature-label">Scale:</span> 57 API endpoints, 101 portal routes, 38 domain models</p>
                             <p class="feature-item"><span class="feature-label">Licensing:</span> Plans, activation codes, device binding &amp; seat limits</p>
@@ -807,7 +820,9 @@
                         </div>
                     </div>
                     <template class="project-details">
+                        <p class="mono text-xs modal-label">// project_description</p>
                         <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">The Flutter till that ships with SalesPos Ultra. Built for shops with unreliable power and data &mdash; it sells, prints and balances with no connection at all, then reconciles.</p>
+                        <p class="mono text-xs modal-label" style="margin-top:28px;">// key_features</p>
                         <div class="space-y-2">
                             <p class="feature-item"><span class="feature-label">Offline-first:</span> Local SQLite checkout, queued ops, background flush</p>
                             <p class="feature-item"><span class="feature-label">Correctness:</span> Idempotency keys + device receipt numbers &mdash; money never doubles</p>
@@ -837,7 +852,9 @@
                         </div>
                     </div>
                     <template class="project-details">
+                        <p class="mono text-xs modal-label">// project_description</p>
                         <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">Comprehensive school management platform with video streaming, payments, and student portals.</p>
+                        <p class="mono text-xs modal-label" style="margin-top:28px;">// key_features</p>
                         <div class="space-y-2">
                             <p class="feature-item"><span class="feature-label">Payments:</span> Paystack gateway</p>
                             <p class="feature-item"><span class="feature-label">Security:</span> JWT + Bcrypt</p>
@@ -865,7 +882,9 @@
                         </div>
                     </div>
                     <template class="project-details">
+                        <p class="mono text-xs modal-label">// project_description</p>
                         <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">Public site plus a private consultant dashboard for a property valuation firm &mdash; clients, valuations, comparable sales and invoicing in one tool.</p>
+                        <p class="mono text-xs modal-label" style="margin-top:28px;">// key_features</p>
                         <div class="space-y-2">
                             <p class="feature-item"><span class="feature-label">Modules:</span> Clients, valuations, comparables, invoices, requests</p>
                             <p class="feature-item"><span class="feature-label">Auth:</span> Login, OTP verification, password recovery, route guard</p>
@@ -893,7 +912,9 @@
                         </div>
                     </div>
                     <template class="project-details">
+                        <p class="mono text-xs modal-label">// project_description</p>
                         <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">Marketing and lead-generation site for a medical billing bureau, walking specialists through claims, coding, rejections, audits and reporting.</p>
+                        <p class="mono text-xs modal-label" style="margin-top:28px;">// key_features</p>
                         <div class="space-y-2">
                             <p class="feature-item"><span class="feature-label">Build:</span> Tailwind CLI pipeline with minified production CSS</p>
                             <p class="feature-item"><span class="feature-label">Design:</span> Hand-built SVG icon and illustration system</p>
@@ -920,7 +941,9 @@
                         </div>
                     </div>
                     <template class="project-details">
+                        <p class="mono text-xs modal-label">// project_description</p>
                         <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">Practice management product running in Zimbabwe &mdash; bookings, records and billing &mdash; taken from my own Adobe XD design through to deployment.</p>
+                        <p class="mono text-xs modal-label" style="margin-top:28px;">// key_features</p>
                         <div class="space-y-2">
                             <p class="feature-item"><span class="feature-label">Design:</span> Original XD design system turned into production markup</p>
                             <p class="feature-item"><span class="feature-label">Build:</span> Tailwind v4 CLI with watch and minify targets</p>
@@ -947,7 +970,9 @@
                         </div>
                     </div>
                     <template class="project-details">
+                        <p class="mono text-xs modal-label">// project_description</p>
                         <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">School website with an online application that turns a web form into the school&rsquo;s official branded PDF and emails it straight to admissions.</p>
+                        <p class="mono text-xs modal-label" style="margin-top:28px;">// key_features</p>
                         <div class="space-y-2">
                             <p class="feature-item"><span class="feature-label">PDF engine:</span> Form data rendered onto the real registration layout</p>
                             <p class="feature-item"><span class="feature-label">Merging:</span> Uploaded PDFs &amp; images appended as pages via FPDI</p>
@@ -975,7 +1000,9 @@
                         </div>
                     </div>
                     <template class="project-details">
+                        <p class="mono text-xs modal-label">// project_description</p>
                         <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">My own software engineering studio &mdash; brand, site and infrastructure &mdash; focused on healthcare compliance and patient care systems.</p>
+                        <p class="mono text-xs modal-label" style="margin-top:28px;">// key_features</p>
                         <div class="space-y-2">
                             <p class="feature-item"><span class="feature-label">Identity:</span> Full brand and UI system designed in Adobe XD</p>
                             <p class="feature-item"><span class="feature-label">Offer:</span> Engineering, AI, design and cloud service lines</p>
@@ -1002,7 +1029,9 @@
                         </div>
                     </div>
                     <template class="project-details">
+                        <p class="mono text-xs modal-label">// project_description</p>
                         <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">Scalable microservices for movie streaming with distributed tracing and service discovery.</p>
+                        <p class="mono text-xs modal-label" style="margin-top:28px;">// key_features</p>
                         <div class="space-y-2">
                             <p class="feature-item">Microservices architecture design</p>
                             <p class="feature-item">Zipkin distributed tracing</p>
@@ -1029,7 +1058,9 @@
                         </div>
                     </div>
                     <template class="project-details">
+                        <p class="mono text-xs modal-label">// project_description</p>
                         <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">Advanced image classification system using deep learning with ResNet architecture and PyTorch.</p>
+                        <p class="mono text-xs modal-label" style="margin-top:28px;">// key_features</p>
                         <div class="space-y-2">
                             <p class="feature-item">ResNet architecture implementation</p>
                             <p class="feature-item">High accuracy classification</p>
@@ -1239,7 +1270,8 @@
                     </div>
                 </div>
                 <div id="projectModalBody"></div>
-                <div class="flex flex-wrap gap-2 mt-6 mb-6" id="projectModalTags"></div>
+                <p class="mono text-xs modal-label" style="margin-top:28px;">// built_with</p>
+                <div class="flex flex-wrap gap-2 mb-6" id="projectModalTags"></div>
                 <div class="flex gap-2" id="projectModalLinks"></div>
             </div>
         </div>
