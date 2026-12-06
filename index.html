@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,55 +14,38 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0a0a0a;
-            --bg-secondary: #111111;
-            --bg-card: #161616;
-            --bg-card-hover: #1a1a1a;
-            --text-primary: #ffffff;
-            --text-secondary: #a0a0a0;
-            --text-muted: #666666;
-            --accent: #f97316;
-            --accent-light: #fb923c;
-            --accent-dim: #c2410c;
-            --border: #222222;
-            --bar-bg: #2a2a2a;
-            --nav-bg: rgba(10, 10, 10, 0.92);
-            --section-alt: #0e0e0e;
-            --input-bg: #1a1a1a;
-            --input-border: #333333;
-            --glow: rgba(249, 115, 22, 0.15);
-            --accent-soft: rgba(249, 115, 22, 0.10);
-            --accent-line: rgba(249, 115, 22, 0.28);
-            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-            --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
-            --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
-            --hairline: linear-gradient(90deg, transparent, var(--accent-line), transparent);
-        }
-
-        [data-theme="light"] {
-            --bg-primary: #f5f5f0;
-            --bg-secondary: #eaeae5;
+            /* surfaces */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
             --bg-card: #ffffff;
-            --bg-card-hover: #fafaf8;
-            --text-primary: #1a1a1a;
-            --text-secondary: #555555;
-            --text-muted: #888888;
-            --accent: #ea580c;
-            --accent-light: #f97316;
-            --accent-dim: #9a3412;
-            --border: #d4d4d0;
-            --bar-bg: #e0e0dc;
-            --nav-bg: rgba(245, 245, 240, 0.92);
-            --section-alt: #ededea;
+            --bg-card-hover: #ffffff;
+            --section-alt: #f8fafc;
+            --nav-bg: rgba(255, 255, 255, 0.86);
+
+            /* slate text ramp */
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+
+            /* indigo accent */
+            --accent: #4f46e5;
+            --accent-light: #6366f1;
+            --accent-dim: #4338ca;
+            --accent-soft: #eef2ff;
+            --accent-line: #c7d2fe;
+
+            /* lines & fields */
+            --border: #e2e8f0;
+            --bar-bg: #eef2f6;
             --input-bg: #ffffff;
-            --input-border: #cccccc;
-            --glow: rgba(234, 88, 12, 0.1);
-            --accent-soft: rgba(234, 88, 12, 0.08);
-            --accent-line: rgba(234, 88, 12, 0.22);
-            --shadow-sm: 0 1px 2px rgba(23, 23, 23, 0.06);
-            --shadow-md: 0 8px 24px -10px rgba(23, 23, 23, 0.16);
-            --shadow-lg: 0 24px 60px -24px rgba(23, 23, 23, 0.22);
-            --hairline: linear-gradient(90deg, transparent, var(--accent-line), transparent);
+            --input-border: #cbd5e1;
+
+            /* depth */
+            --glow: rgba(79, 70, 229, 0.14);
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 28px -12px rgba(15, 23, 42, 0.18);
+            --shadow-lg: 0 28px 64px -24px rgba(15, 23, 42, 0.22);
+            --hairline: linear-gradient(90deg, transparent, var(--accent), transparent);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -87,20 +70,12 @@
         .mono { font-family: 'JetBrains Mono', monospace; }
 
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: var(--bg-primary); }
-        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-            pointer-events: none;
-            z-index: 9999;
-        }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
         .avatar-glow {
-            box-shadow: 0 0 60px var(--glow), 0 0 120px rgba(249, 115, 22, 0.05);
+            box-shadow: 0 0 0 10px #ffffff, 0 18px 50px -18px rgba(15, 23, 42, 0.28), 0 0 70px var(--glow);
         }
 
         .skill-bar {
@@ -139,7 +114,7 @@
         .card:hover {
             background: var(--bg-card-hover);
             border-color: var(--accent-line);
-            box-shadow: var(--shadow-md), 0 0 30px var(--glow);
+            box-shadow: var(--shadow-md);
             transform: translateY(-4px);
         }
         .card:hover::before { opacity: 1; }
@@ -180,7 +155,7 @@
 
         .tag {
             background: var(--accent-soft);
-            color: var(--accent);
+            color: var(--accent-dim);
             border: 1px solid var(--accent-line);
             padding: 4px 12px;
             border-radius: 999px;
@@ -207,7 +182,7 @@
         }
         .btn-primary:hover {
             background: linear-gradient(135deg, var(--accent-light), var(--accent));
-            box-shadow: var(--shadow-md), 0 0 24px var(--glow);
+            box-shadow: 0 10px 24px -10px rgba(79, 70, 229, 0.55);
             transform: translateY(-2px);
         }
 
@@ -269,7 +244,7 @@
             transition: all 0.25s ease;
         }
         .role-pill i { color: var(--accent); font-size: 0.75rem; }
-        .role-pill:hover { border-color: var(--accent-line); color: var(--text-primary); transform: translateY(-2px); }
+        .role-pill:hover { border-color: var(--accent); color: var(--accent-dim); transform: translateY(-2px); }
 
         .nav-cta {
             display: inline-flex;
@@ -285,7 +260,7 @@
             white-space: nowrap;
             transition: all 0.25s ease;
         }
-        .nav-cta:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .nav-cta:hover { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 6px 16px -8px rgba(79, 70, 229, 0.6); }
 
         .stat-block {
             padding-left: 16px;
@@ -345,23 +320,6 @@
             .hosting-main { padding: 40px; }
         }
 
-        .theme-toggle {
-            width: 44px; height: 44px;
-            border-radius: 50%;
-            border: 1px solid var(--border);
-            background: var(--bg-card);
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .theme-toggle:hover {
-            border-color: var(--accent);
-            box-shadow: 0 0 16px var(--glow);
-        }
-
         .fade-up {
             opacity: 0;
             transform: translateY(30px);
@@ -380,8 +338,8 @@
             width: 14px; height: 14px;
             background: var(--accent);
             border-radius: 50%;
-            border: 3px solid var(--bg-primary);
-            box-shadow: 0 0 12px var(--glow);
+            border: 3px solid var(--section-alt);
+            box-shadow: 0 0 0 1px var(--accent-line);
         }
 
         input, textarea {
@@ -393,7 +351,7 @@
         }
         input:focus, textarea:focus {
             border-color: var(--accent) !important;
-            box-shadow: 0 0 12px var(--glow);
+            box-shadow: 0 0 0 3px var(--accent-soft);
             outline: none;
         }
 
@@ -461,14 +419,12 @@
             background-repeat: no-repeat;
             background-position: center;
             background-size: 72%;
-            opacity: 0.08;
-            filter: blur(2px) brightness(0) invert(1);
+            opacity: 0.07;
+            filter: blur(2px) brightness(0);
             pointer-events: none;
             transition: opacity 0.3s ease, filter 0.3s ease;
         }
-        [data-theme='light'] .card-logo { opacity: 0.10; filter: blur(2px) brightness(0); }
-        .project-card:hover .card-logo { opacity: 0.16; filter: blur(1px) brightness(0) invert(1); }
-        [data-theme='light'] .project-card:hover .card-logo { opacity: 0.16; filter: blur(1px) brightness(0); }
+        .project-card:hover .card-logo { opacity: 0.13; filter: blur(1px) brightness(0); }
         .project-body {
             position: relative;
             z-index: 1;
@@ -552,11 +508,10 @@
             background-repeat: no-repeat;
             background-position: center right;
             background-size: contain;
-            opacity: 0.07;
-            filter: blur(1px) brightness(0) invert(1);
+            opacity: 0.06;
+            filter: blur(1px) brightness(0);
             pointer-events: none;
         }
-        [data-theme='light'] .modal-logo { filter: blur(1px) brightness(0); }
         .modal-label {
             color: var(--accent);
             margin-bottom: 10px;
@@ -590,14 +545,8 @@
                     <a href="https://cnl-tronics.africa" target="_blank" rel="noopener" class="nav-cta">
                         <i class="fas fa-server"></i> Hosting Plans
                     </a>
-                    <button class="theme-toggle" onclick="toggleTheme()" style="width:38px;height:38px;" title="Toggle theme">
-                        <i class="fas fa-sun" id="themeIcon" style="font-size:14px;"></i>
-                    </button>
                 </div>
                 <div class="flex lg:hidden items-center gap-3">
-                    <button class="theme-toggle" onclick="toggleTheme()" style="width:36px;height:36px;" title="Toggle theme">
-                        <i class="fas fa-sun" id="themeIconMobile" style="font-size:14px;"></i>
-                    </button>
                     <button onclick="toggleMobileMenu()" style="color: var(--text-primary); font-size: 1.25rem; background:none; border:none; cursor:pointer;">
                         <i class="fas fa-bars" id="menuIcon"></i>
                     </button>
@@ -622,8 +571,8 @@
 
     <!-- HERO -->
     <section id="home" class="min-h-screen flex items-center relative" style="padding-top: 80px;">
-        <div style="position:absolute;top:20%;right:10%;width:300px;height:300px;background:radial-gradient(circle,var(--glow),transparent 70%);pointer-events:none;"></div>
-        <div style="position:absolute;bottom:20%;left:5%;width:200px;height:200px;background:radial-gradient(circle,var(--glow),transparent 70%);pointer-events:none;"></div>
+        <div style="position:absolute;top:12%;right:6%;width:420px;height:420px;background:radial-gradient(circle,rgba(99,102,241,0.07),transparent 70%);pointer-events:none;"></div>
+        <div style="position:absolute;bottom:14%;left:2%;width:300px;height:300px;background:radial-gradient(circle,rgba(99,102,241,0.05),transparent 70%);pointer-events:none;"></div>
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div class="fade-up">
@@ -1679,15 +1628,6 @@
     </div>
 
     <script>
-        function toggleTheme() {
-            const html = document.documentElement;
-            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            const icon = next === 'dark' ? 'fa-sun' : 'fa-moon';
-            document.getElementById('themeIcon').className = 'fas ' + icon;
-            document.getElementById('themeIconMobile').className = 'fas ' + icon;
-        }
-
         function toggleMobileMenu() {
             const menu = document.getElementById('mobileMenu');
             menu.classList.toggle('open');
