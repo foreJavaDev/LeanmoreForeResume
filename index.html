@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leanmore Fore — Software Engineer</title>
+    <title>Leanmore Fore — Software Engineer, Product Designer &amp; Tech Investor</title>
+    <meta name="description" content="Leanmore Fore — software engineer, product designer and technology investor. Full-stack production systems, product design, and cPanel &amp; VPS cloud hosting through CNL-Tronics.">
+    <meta name="author" content="Leanmore Fore">
+    <meta property="og:title" content="Leanmore Fore — Software Engineer, Product Designer &amp; Tech Investor">
+    <meta property="og:description" content="Production software, product design, and cloud hosting infrastructure across Africa.">
+    <meta property="og:type" content="website">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,6 +31,12 @@
             --input-bg: #1a1a1a;
             --input-border: #333333;
             --glow: rgba(249, 115, 22, 0.15);
+            --accent-soft: rgba(249, 115, 22, 0.10);
+            --accent-line: rgba(249, 115, 22, 0.28);
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+            --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+            --hairline: linear-gradient(90deg, transparent, var(--accent-line), transparent);
         }
 
         [data-theme="light"] {
@@ -46,9 +57,17 @@
             --input-bg: #ffffff;
             --input-border: #cccccc;
             --glow: rgba(234, 88, 12, 0.1);
+            --accent-soft: rgba(234, 88, 12, 0.08);
+            --accent-line: rgba(234, 88, 12, 0.22);
+            --shadow-sm: 0 1px 2px rgba(23, 23, 23, 0.06);
+            --shadow-md: 0 8px 24px -10px rgba(23, 23, 23, 0.16);
+            --shadow-lg: 0 24px 60px -24px rgba(23, 23, 23, 0.22);
+            --hairline: linear-gradient(90deg, transparent, var(--accent-line), transparent);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Outfit', sans-serif;
@@ -56,7 +75,14 @@
             color: var(--text-primary);
             transition: background-color 0.4s ease, color 0.4s ease;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            letter-spacing: -0.011em;
         }
+
+        section[id] { scroll-margin-top: 80px; }
+
+        h1, h2, h3, h4 { letter-spacing: -0.028em; }
 
         .mono { font-family: 'JetBrains Mono', monospace; }
 
@@ -93,72 +119,230 @@
         .skill-bar-fill.animated { width: var(--w); }
 
         .card {
+            position: relative;
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            transition: all 0.3s ease;
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+            transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 1px;
+            background: var(--hairline);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
         }
         .card:hover {
             background: var(--bg-card-hover);
-            border-color: var(--accent);
-            box-shadow: 0 0 30px var(--glow);
+            border-color: var(--accent-line);
+            box-shadow: var(--shadow-md), 0 0 30px var(--glow);
             transform: translateY(-4px);
         }
+        .card:hover::before { opacity: 1; }
 
         .section-alt { background-color: var(--section-alt); }
 
         nav {
             background: var(--nav-bg);
-            backdrop-filter: blur(16px);
+            backdrop-filter: blur(20px) saturate(140%);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
             border-bottom: 1px solid var(--border);
-            transition: background 0.4s ease, border-color 0.4s ease;
+            transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
         }
+        nav.scrolled { box-shadow: var(--shadow-md); }
+        .nav-link {
+            position: relative;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: color 0.25s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -6px;
+            width: 100%;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+        }
+        .nav-link:hover { color: var(--text-primary); }
+        .nav-link:hover::after { transform: scaleX(1); }
+        .nav-link.active { color: var(--text-primary); }
+        .nav-link.active::after { transform: scaleX(1); }
 
         .tag {
-            background: rgba(249, 115, 22, 0.12);
+            background: var(--accent-soft);
             color: var(--accent);
-            border: 1px solid rgba(249, 115, 22, 0.25);
+            border: 1px solid var(--accent-line);
             padding: 4px 12px;
             border-radius: 999px;
             font-size: 0.75rem;
             font-weight: 500;
+            letter-spacing: 0;
         }
 
         .btn-primary {
-            background: var(--accent);
+            background: linear-gradient(135deg, var(--accent), var(--accent-dim));
             color: #fff;
-            padding: 12px 32px;
-            border-radius: 8px;
+            padding: 12px 28px;
+            border-radius: 10px;
             font-weight: 600;
-            transition: all 0.3s ease;
+            font-size: 0.9375rem;
+            letter-spacing: -0.01em;
+            transition: all 0.25s ease;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             border: none;
             cursor: pointer;
+            box-shadow: var(--shadow-sm);
         }
         .btn-primary:hover {
-            background: var(--accent-light);
-            box-shadow: 0 0 24px var(--glow);
+            background: linear-gradient(135deg, var(--accent-light), var(--accent));
+            box-shadow: var(--shadow-md), 0 0 24px var(--glow);
             transform: translateY(-2px);
         }
 
         .btn-outline {
-            border: 1.5px solid var(--accent);
-            color: var(--accent);
-            padding: 12px 32px;
-            border-radius: 8px;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 12px 28px;
+            border-radius: 10px;
             font-weight: 600;
-            transition: all 0.3s ease;
+            font-size: 0.9375rem;
+            letter-spacing: -0.01em;
+            transition: all 0.25s ease;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: transparent;
+            background: var(--bg-card);
             cursor: pointer;
         }
         .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-2px);
+        }
+
+        /* ---- professional accents ---- */
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .eyebrow::before {
+            content: '';
+            width: 22px;
+            height: 1px;
             background: var(--accent);
+            opacity: 0.6;
+        }
+
+        .role-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            letter-spacing: 0;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.25s ease;
+        }
+        .role-pill i { color: var(--accent); font-size: 0.75rem; }
+        .role-pill:hover { border-color: var(--accent-line); color: var(--text-primary); transform: translateY(-2px); }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--accent-line);
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.25s ease;
+        }
+        .nav-cta:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        .stat-block {
+            padding-left: 16px;
+            border-left: 2px solid var(--accent-line);
+        }
+
+        .venture-card {
+            display: flex;
+            flex-direction: column;
+            padding: 28px;
+        }
+        .venture-icon {
+            width: 46px; height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dim));
             color: #fff;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-sm);
+        }
+        .spec-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            padding: 3px 0;
+        }
+        .spec-row i { color: var(--accent); font-size: 0.75rem; margin-top: 5px; flex-shrink: 0; }
+
+        .plan-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .hosting-aside {
+            padding: 32px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+        }
+        @media (min-width: 1024px) {
+            .hosting-aside {
+                padding: 36px;
+                border-top: none;
+                border-left: 1px solid var(--border);
+            }
+        }
+        .hosting-main { padding: 32px; }
+        @media (min-width: 1024px) {
+            .hosting-main { padding: 40px; }
         }
 
         .theme-toggle {
@@ -244,10 +428,11 @@
         .heading-accent::after {
             content: '';
             display: block;
-            width: 60px;
+            width: 64px;
             height: 3px;
-            background: var(--accent);
-            margin-top: 12px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dim));
+            margin-top: 14px;
         }
         .heading-accent.center::after { margin-left: auto; margin-right: auto; }
 
@@ -395,18 +580,21 @@
                 <a href="#home" class="text-xl font-bold tracking-tight" style="color: var(--text-primary);">
                     Leanmore<span style="color: var(--accent);">.</span>Fore
                 </a>
-                <div class="hidden md:flex items-center gap-8">
-                    <a href="#home" class="text-sm font-medium" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Home</a>
-                    <a href="#about" class="text-sm font-medium" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">About</a>
-                    <a href="#skills" class="text-sm font-medium" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Skills</a>
-                    <a href="#projects" class="text-sm font-medium" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Projects</a>
-                    <a href="#education" class="text-sm font-medium" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Education</a>
-                    <a href="#contact" class="text-sm font-medium" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Contact</a>
-                    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
-                        <i class="fas fa-sun" id="themeIcon"></i>
+                <div class="hidden lg:flex items-center gap-7">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#ventures" class="nav-link">Ventures</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                    <a href="https://cnl-tronics.africa" target="_blank" rel="noopener" class="nav-cta">
+                        <i class="fas fa-server"></i> Hosting Plans
+                    </a>
+                    <button class="theme-toggle" onclick="toggleTheme()" style="width:38px;height:38px;" title="Toggle theme">
+                        <i class="fas fa-sun" id="themeIcon" style="font-size:14px;"></i>
                     </button>
                 </div>
-                <div class="flex md:hidden items-center gap-3">
+                <div class="flex lg:hidden items-center gap-3">
                     <button class="theme-toggle" onclick="toggleTheme()" style="width:36px;height:36px;" title="Toggle theme">
                         <i class="fas fa-sun" id="themeIconMobile" style="font-size:14px;"></i>
                     </button>
@@ -416,14 +604,18 @@
                 </div>
             </div>
         </div>
-        <div class="mobile-menu md:hidden" id="mobileMenu" style="background: var(--nav-bg); border-top: 1px solid var(--border);">
-            <div class="px-4 py-4 flex flex-col gap-4">
+        <div class="mobile-menu lg:hidden" id="mobileMenu" style="background: var(--nav-bg); border-top: 1px solid var(--border);">
+            <div class="px-4 py-5 flex flex-col gap-4">
                 <a href="#home" onclick="closeMobileMenu()" class="text-sm font-medium" style="color: var(--text-secondary);">Home</a>
                 <a href="#about" onclick="closeMobileMenu()" class="text-sm font-medium" style="color: var(--text-secondary);">About</a>
+                <a href="#ventures" onclick="closeMobileMenu()" class="text-sm font-medium" style="color: var(--text-secondary);">Ventures</a>
                 <a href="#skills" onclick="closeMobileMenu()" class="text-sm font-medium" style="color: var(--text-secondary);">Skills</a>
                 <a href="#projects" onclick="closeMobileMenu()" class="text-sm font-medium" style="color: var(--text-secondary);">Projects</a>
                 <a href="#education" onclick="closeMobileMenu()" class="text-sm font-medium" style="color: var(--text-secondary);">Education</a>
                 <a href="#contact" onclick="closeMobileMenu()" class="text-sm font-medium" style="color: var(--text-secondary);">Contact</a>
+                <a href="https://cnl-tronics.africa" target="_blank" rel="noopener" class="nav-cta" style="align-self:flex-start;">
+                    <i class="fas fa-server"></i> Hosting Plans
+                </a>
             </div>
         </div>
     </nav>
@@ -435,34 +627,45 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div class="fade-up">
-                    <div class="flex items-center gap-2 mb-6">
+                    <div class="flex items-center gap-2 mb-5">
                         <div class="status-dot"></div>
-                        <span class="mono text-xs" style="color: var(--accent);">Available for opportunities</span>
+                        <span class="mono text-xs" style="color: var(--accent);">Available for work &amp; partnerships</span>
                     </div>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-4" style="color: var(--text-primary);">
-                        Building <span style="color: var(--accent);">Scalable</span><br>
-                        Software That<br>
-                        <span style="color: var(--accent);">Delivers</span> Results
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-5" style="color: var(--text-primary);">
+                        I Build, Design<br>
+                        and <span style="color: var(--accent);">Invest In</span><br>
+                        Technology
                     </h1>
-                    <p class="text-lg mb-8 leading-relaxed" style="color: var(--text-secondary); max-width: 520px;">
-                        Full-stack software engineer with production-level expertise in distributed systems,
-                        clinical device integration, and machine learning — shipping web, mobile, desktop and offline-first
-                        software that powers real businesses across Africa and beyond.
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="role-pill"><i class="fas fa-code"></i> Software Engineer</span>
+                        <span class="role-pill"><i class="fas fa-pen-ruler"></i> Product Designer</span>
+                        <span class="role-pill"><i class="fas fa-chart-line"></i> Tech Investor</span>
+                    </div>
+                    <p class="text-lg mb-8 leading-relaxed" style="color: var(--text-secondary); max-width: 540px;">
+                        I ship production software end-to-end — from the product design and interface
+                        to the backend, the database and the server it runs on. I also invest in and operate
+                        technology businesses, including <strong style="color:var(--text-primary);font-weight:600;">CNL-Tronics</strong>,
+                        my cPanel and VPS cloud hosting venture serving clients across Africa.
                     </p>
                     <div class="flex flex-wrap gap-4 mb-10">
                         <a href="#projects" class="btn-primary">View My Work <i class="fas fa-arrow-right"></i></a>
+                        <a href="https://cnl-tronics.africa" target="_blank" rel="noopener" class="btn-outline"><i class="fas fa-server"></i> Get Hosting</a>
                         <a href="#contact" class="btn-outline">Let's Talk</a>
                     </div>
-                    <div class="flex flex-wrap gap-8">
-                        <div>
+                    <div class="grid grid-cols-2 gap-x-8 gap-y-6" style="max-width:420px;">
+                        <div class="stat-block">
                             <div class="text-2xl font-black" style="color: var(--accent);">10+</div>
                             <div class="text-xs mono" style="color: var(--text-muted);">Production Apps</div>
                         </div>
-                        <div>
+                        <div class="stat-block">
+                            <div class="text-2xl font-black" style="color: var(--accent);">3</div>
+                            <div class="text-xs mono" style="color: var(--text-muted);">Businesses Run</div>
+                        </div>
+                        <div class="stat-block">
                             <div class="text-2xl font-black" style="color: var(--accent);">7+</div>
                             <div class="text-xs mono" style="color: var(--text-muted);">Languages</div>
                         </div>
-                        <div>
+                        <div class="stat-block">
                             <div class="text-2xl font-black" style="color: var(--accent);">7</div>
                             <div class="text-xs mono" style="color: var(--text-muted);">Live Domains</div>
                         </div>
@@ -473,13 +676,17 @@
                         <div class="avatar-glow" style="width: 280px; height: 280px; border-radius: 50%; border: 2px solid var(--accent); padding: 4px; background: var(--bg-primary);">
                             <img src="lenny.png" alt="Leanmore Fore" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--bg-card);">
                         </div>
-                        <div class="float-med card" style="position:absolute;bottom:10px;left:-30px;padding:10px 16px;display:flex;align-items:center;gap:8px;">
+                        <div class="float-med card" style="position:absolute;bottom:4px;left:-44px;padding:10px 16px;display:flex;align-items:center;gap:8px;">
                             <i class="fas fa-code" style="color:var(--accent);"></i>
                             <span class="mono text-xs" style="color:var(--text-primary);">Full-Stack Dev</span>
                         </div>
-                        <div class="float-med card" style="position:absolute;top:20px;right:-25px;padding:10px 16px;display:flex;align-items:center;gap:8px;">
-                            <i class="fas fa-brain" style="color:var(--accent);"></i>
-                            <span class="mono text-xs" style="color:var(--text-primary);">ML / AI</span>
+                        <div class="float-med card" style="position:absolute;top:-6px;right:-44px;padding:10px 16px;display:flex;align-items:center;gap:8px;">
+                            <i class="fas fa-pen-ruler" style="color:var(--accent);"></i>
+                            <span class="mono text-xs" style="color:var(--text-primary);">Product Design</span>
+                        </div>
+                        <div class="float-slow card" style="position:absolute;bottom:38px;right:-60px;padding:10px 16px;display:flex;align-items:center;gap:8px;">
+                            <i class="fas fa-cloud" style="color:var(--accent);"></i>
+                            <span class="mono text-xs" style="color:var(--text-primary);">Cloud Hosting</span>
                         </div>
                     </div>
                 </div>
@@ -491,47 +698,64 @@
     <section id="about" class="py-24 section-alt">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16 fade-up">
+                <p class="eyebrow mb-4">Who I Am</p>
                 <h2 class="text-3xl md:text-4xl font-black heading-accent center" style="color: var(--text-primary);">
-                    About <span style="color: var(--accent);">Me</span>
+                    Engineer, Designer, <span style="color: var(--accent);">Investor</span>
                 </h2>
             </div>
             <div class="grid md:grid-cols-2 gap-16 items-start">
                 <div class="fade-up">
-                    <p class="mono text-xs mb-4" style="color: var(--accent);">// who_i_am</p>
+                    <p class="mono text-xs mb-4" style="color: var(--accent);">// introduction</p>
                     <h3 class="text-2xl font-bold mb-6" style="color: var(--text-primary);">
-                        Software Engineer Who Builds for Production
+                        I Build the Product, Design It, and Own the Infrastructure It Runs On
                     </h3>
                     <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">
-                        I'm a results-driven software engineer with hands-on experience designing, developing, and deploying
-                        production-grade applications — a commercial point of sale selling into Zimbabwe and South Africa,
-                        occupational health platforms, clinical device workstations, school management systems and property
-                        valuation tools, all live and serving real users on their own domains.
-                        I don't just write code; I architect solutions that solve business problems end-to-end.
+                        I'm not only a developer. I work across three roles that feed each other:
+                        <strong style="color:var(--text-primary);font-weight:600;">software engineer</strong> shipping
+                        production-grade systems, <strong style="color:var(--text-primary);font-weight:600;">product designer</strong>
+                        shaping how those systems look and feel before a line of code is written, and
+                        <strong style="color:var(--text-primary);font-weight:600;">technology investor</strong> putting money
+                        and operating time into infrastructure businesses of my own.
                     </p>
                     <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">
-                        Currently pursuing a B.Sc. in Computer Science at the University of the People (USA), I combine
-                        strong academic foundations with battle-tested engineering skills across the full stack: Java and
-                        Spring Boot for core platforms, C# and WPF on .NET 8 for Windows applications that talk to real
-                        hardware, Flutter for Android, PHP and Node.js for rapid delivery, and Python-powered machine learning.
+                        On the engineering side I've designed, built and deployed a commercial point of sale selling into
+                        Zimbabwe and South Africa, occupational health platforms, clinical device workstations, school
+                        management systems and property valuation tools — all live and serving real users on their own
+                        domains. Java and Spring Boot for core platforms, C# and WPF on .NET 8 for Windows applications
+                        that talk to real hardware, Flutter for Android, PHP and Node.js for rapid delivery, and
+                        Python-powered machine learning. I'm currently reading for a B.Sc. in Computer Science at the
+                        University of the People (USA).
+                    </p>
+                    <p class="mb-5 leading-relaxed" style="color: var(--text-secondary);">
+                        On the design side I run my own studio, <strong style="color:var(--text-primary);font-weight:600;">Desygn Spxce</strong>,
+                        where I do product and brand work in Adobe XD and Figma: interface design, design systems,
+                        identity and the full visual layer of the products I engineer. Designing the product myself is
+                        why the builds hold up — the architecture and the experience are decided together, not handed
+                        over a wall.
                     </p>
                     <p class="mb-8 leading-relaxed" style="color: var(--text-secondary);">
-                        Based in Johannesburg, South Africa, I've shipped payment gateway integrations (Paystack, Yoco webhooks),
-                        PDF and thermal-receipt engines, HID medical device drivers, and offline-first sync protocols that keep clinics
-                        and shop tills running with no connection and reconcile every change exactly once. I handle delivery end-to-end — Adobe XD
-                        design through to self-managed VPS deployment and TLS. I run my own studio, Desygn Spxce, and thrive at
-                        the intersection of backend engineering, system design, and applied AI.
+                        On the investment side I own and operate <strong style="color:var(--text-primary);font-weight:600;">CNL-Tronics</strong>
+                        <span style="color:var(--text-muted);">(</span><a href="https://cnl-tronics.africa" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;white-space:nowrap;">cnl-tronics.africa</a><span style="color:var(--text-muted);">)</span>,
+                        a cloud hosting venture selling cPanel shared hosting, VPS cloud servers and reseller hosting
+                        accounts to businesses and developers across Africa. If you need hosting — a domain, a cPanel
+                        account, a VPS, or a reseller plan to host your own clients — that's where to go. Running the
+                        infrastructure myself is also how I deliver software end-to-end: Johannesburg-based, handling
+                        payment gateway integrations, PDF and thermal-receipt engines, HID medical device drivers and
+                        offline-first sync protocols, straight through to self-managed VPS deployment and TLS.
                     </p>
                     <div class="flex flex-wrap gap-3">
                         <span class="tag">Backend Architecture</span>
+                        <span class="tag">Product &amp; UI/UX Design</span>
+                        <span class="tag">Design Systems</span>
+                        <span class="tag">Cloud Hosting &amp; VPS</span>
+                        <span class="tag">cPanel &amp; Reseller Infrastructure</span>
                         <span class="tag">Microservices</span>
                         <span class="tag">Mobile Apps</span>
-                        <span class="tag">Desktop & Device Integration</span>
+                        <span class="tag">Desktop &amp; Device Integration</span>
                         <span class="tag">Offline-First Sync</span>
                         <span class="tag">Machine Learning</span>
-                        <span class="tag">Cloud & DevOps</span>
                         <span class="tag">Multi-Tenant SaaS</span>
                         <span class="tag">Payment Integration</span>
-                        <span class="tag">UI/UX Design</span>
                         <span class="tag">System Design</span>
                     </div>
                 </div>
@@ -547,6 +771,16 @@
                         <p class="text-xs" style="color: var(--text-muted);">Deep learning & data pipelines</p>
                     </div>
                     <div class="card p-6 text-center">
+                        <i class="fas fa-pen-ruler text-2xl mb-3" style="color: var(--accent);"></i>
+                        <h4 class="font-semibold mb-1" style="color: var(--text-primary); font-size: 0.95rem;">Product Design</h4>
+                        <p class="text-xs" style="color: var(--text-muted);">UI/UX, design systems, branding</p>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <i class="fas fa-server text-2xl mb-3" style="color: var(--accent);"></i>
+                        <h4 class="font-semibold mb-1" style="color: var(--text-primary); font-size: 0.95rem;">Cloud Hosting</h4>
+                        <p class="text-xs" style="color: var(--text-muted);">cPanel, VPS &amp; reseller plans</p>
+                    </div>
+                    <div class="card p-6 text-center">
                         <i class="fas fa-shield-alt text-2xl mb-3" style="color: var(--accent);"></i>
                         <h4 class="font-semibold mb-1" style="color: var(--text-primary); font-size: 0.95rem;">Security</h4>
                         <p class="text-xs" style="color: var(--text-muted);">JWT, Bcrypt, OAuth flows</p>
@@ -554,7 +788,7 @@
                     <div class="card p-6 text-center">
                         <i class="fas fa-cloud text-2xl mb-3" style="color: var(--accent);"></i>
                         <h4 class="font-semibold mb-1" style="color: var(--text-primary); font-size: 0.95rem;">Cloud Deploy</h4>
-                        <p class="text-xs" style="color: var(--text-muted);">Docker, VPS, cPanel, TLS</p>
+                        <p class="text-xs" style="color: var(--text-muted);">Docker, VPS, TLS/ACME</p>
                     </div>
                     <div class="card p-6 text-center">
                         <i class="fas fa-microchip text-2xl mb-3" style="color: var(--accent);"></i>
@@ -571,10 +805,156 @@
         </div>
     </section>
 
-    <!-- SKILLS -->
-    <section id="skills" class="py-24">
+
+    <!-- VENTURES -->
+    <section id="ventures" class="py-24">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16 fade-up">
+                <p class="eyebrow mb-4">Ventures &amp; Services</p>
+                <h2 class="text-3xl md:text-4xl font-black heading-accent center" style="color: var(--text-primary);">
+                    What I <span style="color: var(--accent);">Run</span>
+                </h2>
+                <p class="mt-6" style="color: var(--text-secondary); max-width: 560px; margin-left: auto; margin-right: auto;">
+                    Three sides of the same business: engineering the software, designing the product,
+                    and owning the infrastructure it lives on.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <!-- Engineering -->
+                <div class="card venture-card fade-up">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="venture-icon"><i class="fas fa-code"></i></div>
+                        <div>
+                            <h3 class="font-bold" style="color: var(--text-primary);">Software Engineering</h3>
+                            <p class="text-xs mono" style="color: var(--text-muted);">Build &amp; ship</p>
+                        </div>
+                    </div>
+                    <p class="text-sm mb-5 leading-relaxed" style="color: var(--text-secondary);">
+                        Production systems built end-to-end — web platforms, Windows desktop applications,
+                        Android apps and offline-first architectures for businesses that cannot afford downtime.
+                    </p>
+                    <div class="mb-6">
+                        <p class="spec-row"><i class="fas fa-check"></i> Spring Boot, Laravel &amp; Node.js platforms</p>
+                        <p class="spec-row"><i class="fas fa-check"></i> .NET 8 / WPF desktop &amp; device integration</p>
+                        <p class="spec-row"><i class="fas fa-check"></i> Flutter mobile and payment gateways</p>
+                    </div>
+                    <a href="#projects" class="read-more" style="margin-top:auto;margin-bottom:0;">See the work <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Product design -->
+                <div class="card venture-card fade-up" style="transition-delay:0.1s;">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="venture-icon"><i class="fas fa-pen-ruler"></i></div>
+                        <div>
+                            <h3 class="font-bold" style="color: var(--text-primary);">Desygn Spxce</h3>
+                            <p class="text-xs mono" style="color: var(--text-muted);">Product &amp; brand design</p>
+                        </div>
+                    </div>
+                    <p class="text-sm mb-5 leading-relaxed" style="color: var(--text-secondary);">
+                        My design studio. Interfaces, design systems and brand identity for software products —
+                        including every product I engineer, which is why they ship looking finished.
+                    </p>
+                    <div class="mb-6">
+                        <p class="spec-row"><i class="fas fa-check"></i> UI/UX design in Adobe XD &amp; Figma</p>
+                        <p class="spec-row"><i class="fas fa-check"></i> Design systems, components &amp; tokens</p>
+                        <p class="spec-row"><i class="fas fa-check"></i> Logos, identity &amp; marketing sites</p>
+                    </div>
+                    <a href="#contact" class="read-more" style="margin-top:auto;margin-bottom:0;">Start a project <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Investing -->
+                <div class="card venture-card fade-up" style="transition-delay:0.2s;">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="venture-icon"><i class="fas fa-chart-line"></i></div>
+                        <div>
+                            <h3 class="font-bold" style="color: var(--text-primary);">Technology Investing</h3>
+                            <p class="text-xs mono" style="color: var(--text-muted);">Own &amp; operate</p>
+                        </div>
+                    </div>
+                    <p class="text-sm mb-5 leading-relaxed" style="color: var(--text-secondary);">
+                        I put capital and operating time into technology infrastructure I understand —
+                        hosting, SaaS and tooling for African businesses — and run it hands-on rather than passively.
+                    </p>
+                    <div class="mb-6">
+                        <p class="spec-row"><i class="fas fa-check"></i> Cloud hosting infrastructure (CNL-Tronics)</p>
+                        <p class="spec-row"><i class="fas fa-check"></i> Multi-tenant SaaS products &amp; licensing</p>
+                        <p class="spec-row"><i class="fas fa-check"></i> Technical due diligence &amp; build partnerships</p>
+                    </div>
+                    <a href="#contact" class="read-more" style="margin-top:auto;margin-bottom:0;">Talk partnerships <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- FEATURED: CNL-Tronics hosting -->
+            <div class="card fade-up" style="padding:0;overflow:hidden;">
+                <div class="grid lg:grid-cols-5 gap-0">
+                    <div class="lg:col-span-3 hosting-main">
+                        <div class="flex items-center gap-2 mb-5">
+                            <div class="status-dot"></div>
+                            <span class="mono text-xs" style="color: var(--accent);">Live &amp; taking orders</span>
+                        </div>
+                        <p class="eyebrow mb-4">Need Hosting?</p>
+                        <h3 class="text-2xl md:text-3xl font-black mb-4" style="color: var(--text-primary);">
+                            CNL&#8209;Tronics <span style="color:var(--accent);">Cloud Hosting</span>
+                        </h3>
+                        <p class="mb-6 leading-relaxed" style="color: var(--text-secondary); max-width: 540px;">
+                            My hosting venture. cPanel shared hosting, VPS cloud servers and reseller accounts
+                            for businesses, agencies and developers across Africa — set up and supported by an
+                            engineer who deploys on this infrastructure every day.
+                        </p>
+                        <div class="flex flex-wrap gap-3 mb-8">
+                            <span class="tag">cPanel Hosting</span>
+                            <span class="tag">VPS Cloud Servers</span>
+                            <span class="tag">Reseller Hosting</span>
+                            <span class="tag">Domains</span>
+                            <span class="tag">Free TLS/SSL</span>
+                            <span class="tag">Email Hosting</span>
+                        </div>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="https://cnl-tronics.africa" target="_blank" rel="noopener" class="btn-primary">
+                                View Hosting Plans <i class="fas fa-arrow-up-right-from-square" style="font-size:0.8rem;"></i>
+                            </a>
+                            <a href="#contact" class="btn-outline">Ask Me First</a>
+                        </div>
+                        <p class="mt-6 text-sm mono" style="color: var(--text-muted);">
+                            <i class="fas fa-globe" style="color:var(--accent);"></i>
+                            <a href="https://cnl-tronics.africa" target="_blank" rel="noopener" style="color:var(--accent);">cnl-tronics.africa</a>
+                        </p>
+                    </div>
+                    <div class="lg:col-span-2 hosting-aside">
+                        <p class="mono text-xs mb-5" style="color:var(--accent);">// what_you_get</p>
+                        <div class="space-y-5">
+                            <div>
+                                <p class="plan-name mb-1">Shared Hosting</p>
+                                <p class="text-sm" style="color:var(--text-secondary);">Full cPanel, one-click installers, daily backups and free SSL — ideal for business sites and client projects.</p>
+                            </div>
+                            <hr class="divider">
+                            <div>
+                                <p class="plan-name mb-1">VPS Cloud</p>
+                                <p class="text-sm" style="color:var(--text-secondary);">Root access, dedicated resources and full stack control for apps that outgrow shared hosting.</p>
+                            </div>
+                            <hr class="divider">
+                            <div>
+                                <p class="plan-name mb-1">Reseller</p>
+                                <p class="text-sm" style="color:var(--text-secondary);">Your own branded hosting business — WHM, sub-accounts and white-label plans you sell on.</p>
+                            </div>
+                            <hr class="divider">
+                            <div>
+                                <p class="plan-name mb-1">Support</p>
+                                <p class="text-sm" style="color:var(--text-secondary);">Migration help and setup from someone who manages production deployments, not a ticket queue.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-24 section-alt">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <p class="eyebrow mb-4">Capabilities</p>
                 <h2 class="text-3xl md:text-4xl font-black heading-accent center" style="color: var(--text-primary);">
                     Technical <span style="color: var(--accent);">Skills</span>
                 </h2>
@@ -669,12 +1049,16 @@
     </section>
 
     <!-- PROJECTS -->
-    <section id="projects" class="py-24 section-alt">
+    <section id="projects" class="py-24">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16 fade-up">
+                <p class="eyebrow mb-4">Selected Work</p>
                 <h2 class="text-3xl md:text-4xl font-black heading-accent center" style="color: var(--text-primary);">
                     Featured <span style="color: var(--accent);">Projects</span>
                 </h2>
+                <p class="mt-6" style="color: var(--text-secondary); max-width: 560px; margin-left: auto; margin-right: auto;">
+                    Designed, engineered and deployed by me &mdash; each one live on its own domain and serving real users.
+                </p>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- SHERmed Web Platform -->
@@ -1074,9 +1458,10 @@
     </section>
 
     <!-- EDUCATION -->
-    <section id="education" class="py-24">
+    <section id="education" class="py-24 section-alt">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16 fade-up">
+                <p class="eyebrow mb-4">Background</p>
                 <h2 class="text-3xl md:text-4xl font-black heading-accent center" style="color: var(--text-primary);">
                     Education & <span style="color: var(--accent);">Training</span>
                 </h2>
@@ -1157,14 +1542,16 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="py-24 section-alt">
+    <section id="contact" class="py-24">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16 fade-up">
+                <p class="eyebrow mb-4">Contact</p>
                 <h2 class="text-3xl md:text-4xl font-black heading-accent center" style="color: var(--text-primary);">
-                    Get In <span style="color: var(--accent);">Touch</span>
+                    Let's <span style="color: var(--accent);">Work Together</span>
                 </h2>
-                <p class="mt-6" style="color: var(--text-secondary); max-width: 500px; margin-left: auto; margin-right: auto;">
-                    Open to discussing new opportunities, collaborations, or technology in general.
+                <p class="mt-6" style="color: var(--text-secondary); max-width: 560px; margin-left: auto; margin-right: auto;">
+                    Hiring an engineer, commissioning product design, looking for hosting, or exploring a
+                    technology partnership — start here.
                 </p>
             </div>
             <div class="grid md:grid-cols-2 gap-12">
@@ -1227,31 +1614,40 @@
             <div class="grid md:grid-cols-3 gap-8 mb-8">
                 <div>
                     <h3 class="text-xl font-bold mb-3" style="color: var(--text-primary);">L<span style="color:var(--accent);">.</span>Fore</h3>
-                    <p class="text-sm" style="color: var(--text-muted);">Software engineer building scalable systems and intelligent applications.</p>
+                    <p class="text-sm mb-4" style="color: var(--text-muted);">
+                        Software engineer, product designer and technology investor — building scalable systems,
+                        designing the products around them, and running the cloud infrastructure they sit on.
+                    </p>
+                    <p class="text-sm mono" style="color: var(--text-muted);">Johannesburg, South Africa</p>
                 </div>
                 <div>
                     <h4 class="font-semibold mb-3" style="color:var(--text-primary);">Quick Links</h4>
                     <div class="space-y-2">
                         <a href="#about" class="block text-sm" style="color:var(--text-muted);">About</a>
+                        <a href="#ventures" class="block text-sm" style="color:var(--text-muted);">Ventures</a>
                         <a href="#skills" class="block text-sm" style="color:var(--text-muted);">Skills</a>
                         <a href="#projects" class="block text-sm" style="color:var(--text-muted);">Projects</a>
+                        <a href="#education" class="block text-sm" style="color:var(--text-muted);">Education</a>
                         <a href="#contact" class="block text-sm" style="color:var(--text-muted);">Contact</a>
                     </div>
                 </div>
                 <div>
-                    <h4 class="font-semibold mb-3" style="color:var(--text-primary);">Technologies</h4>
-                    <div class="space-y-2">
-                        <p class="text-sm" style="color:var(--text-muted);">Java & Spring Boot</p>
-                        <p class="text-sm" style="color:var(--text-muted);">C# & .NET / WPF</p>
-                        <p class="text-sm" style="color:var(--text-muted);">PHP & Laravel</p>
-                        <p class="text-sm" style="color:var(--text-muted);">Flutter & Dart</p>
-                        <p class="text-sm" style="color:var(--text-muted);">Node.js & Tailwind</p>
-                        <p class="text-sm" style="color:var(--text-muted);">Python, ML & AI</p>
+                    <h4 class="font-semibold mb-3" style="color:var(--text-primary);">Ventures</h4>
+                    <div class="space-y-3">
+                        <a href="https://cnl-tronics.africa" target="_blank" rel="noopener" class="block">
+                            <p class="text-sm font-semibold" style="color:var(--text-primary);">CNL-Tronics <i class="fas fa-arrow-up-right-from-square" style="color:var(--accent);font-size:0.65rem;"></i></p>
+                            <p class="text-xs" style="color:var(--text-muted);">cPanel, VPS &amp; reseller cloud hosting</p>
+                            <p class="text-xs mono" style="color:var(--accent);">cnl-tronics.africa</p>
+                        </a>
+                        <a href="https://desygnspxce.com" target="_blank" rel="noopener" class="block">
+                            <p class="text-sm font-semibold" style="color:var(--text-primary);">Desygn Spxce <i class="fas fa-arrow-up-right-from-square" style="color:var(--accent);font-size:0.65rem;"></i></p>
+                            <p class="text-xs" style="color:var(--text-muted);">Product &amp; brand design studio</p>
+                        </a>
                     </div>
                 </div>
             </div>
             <div style="border-top:1px solid var(--border);padding-top:24px;text-align:center;">
-                <p class="text-sm" style="color:var(--text-muted);">&copy; 2025 Leanmore Fore. Built with precision.</p>
+                <p class="text-sm" style="color:var(--text-muted);">&copy; 2025 Leanmore Fore &mdash; Engineering, Design &amp; Cloud Infrastructure. Built with precision.</p>
             </div>
         </div>
     </footer>
@@ -1306,6 +1702,27 @@
             });
         }, { threshold: 0.1 });
         document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // ---- nav elevation on scroll ----
+        const navEl = document.querySelector('nav');
+        const onScroll = () => navEl.classList.toggle('scrolled', window.scrollY > 8);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // ---- active section highlighting ----
+        const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+        const spied = navLinks
+            .map(l => document.querySelector(l.getAttribute('href')))
+            .filter(Boolean);
+        if (spied.length) {
+            const spy = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            spied.forEach(sec => spy.observe(sec));
+        }
 
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
